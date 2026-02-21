@@ -49,7 +49,7 @@ const ReviewManagement: React.FC = () => {
   const [pendingReviews, setPendingReviews] = useState<ReviewItem[]>([]);
   const [writtenReviews, setWrittenReviews] = useState<MyReview[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [isWrittenLoading, setIsWrittenLoading] = useState<boolean>(false);
+  const [isWrittenLoading] = useState<boolean>(false);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [selectedReviewId, setSelectedReviewId] = useState<number | null>(null);
 

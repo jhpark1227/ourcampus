@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import NavigationBar from 'components/Navigation';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronLeft } from '@fortawesome/free-solid-svg-icons';
-import { facilityService, FacilityDetail, WeeklySchedule } from 'services/facilityService';
+import { facilityService, FacilityDetail } from 'services/facilityService';
 import {
   Body,
   Header,
@@ -21,8 +21,7 @@ import {
   TimeSlot,
   DayColumn,
   DayCell,
-  EventBlock,
-  GreenEventBlock
+  EventBlock
 } from './Status.styles';
 
 interface ReservationEvent {

@@ -68,11 +68,6 @@ const ReservationDetail: React.FC = () => {
     navigate(-1);
   };
 
-  const handleWriteReview = () => {
-    if (reservation) {
-      navigate(`/facilities/${reservation.facility.id}/review`);
-    }
-  };
 
   const handleViewFacilityDetail = () => {
     if (reservation) {
