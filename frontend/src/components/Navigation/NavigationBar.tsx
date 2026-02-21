@@ -13,7 +13,7 @@ const NavigationBar: React.FC = () => {
   });
 
   useEffect(() => {
-    const storedToken = localStorage.getItem("accessToken");
+    localStorage.getItem("accessToken");
   }, []);
 
   useEffect(() => {

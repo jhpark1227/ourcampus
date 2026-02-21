@@ -23,7 +23,7 @@ const Slide: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('');
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const [dragStartX, setDragStartX] = useState<number>(0);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [, setIsLoading] = useState<boolean>(true);
   const [userName, setUserName] = useState<string>('');
   const navigate = useNavigate();
 

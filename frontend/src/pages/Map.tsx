@@ -79,9 +79,6 @@ const Map: React.FC = () => {
         const minLng = Math.min(...longitudes) - 0.01;
         const maxLng = Math.max(...longitudes) + 0.01;
 
-        const swLatLng = new window.kakao.maps.LatLng(minLat, minLng);
-        const neLatLng = new window.kakao.maps.LatLng(maxLat, maxLng);
-        const bounds = new window.kakao.maps.LatLngBounds(swLatLng, neLatLng);
 
         map.setMaxLevel(5); // 최대 줌 아웃 레벨 제한
         map.setMinLevel(1); // 최대 줌 인 레벨 제한

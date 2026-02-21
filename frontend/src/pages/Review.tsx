@@ -89,7 +89,7 @@ function Review() {
     fetchData();
   }, [id]);
 
-  const loadMoreReviews = async () => {
+  const loadMoreReviews = useCallback(async () => {
     if (!id || loadingMore || !hasMore) return;
 
     try {
@@ -104,7 +104,7 @@ function Review() {
     } finally {
       setLoadingMore(false);
     }
-  };
+  }, [id, loadingMore, hasMore, page]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -120,7 +120,7 @@ function Review() {
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [loadingMore, hasMore, page]);
+  }, [loadingMore, hasMore, loadMoreReviews]);
 
   const formatDate = (dateString: string): string => {
     return new Date(dateString).toLocaleDateString('ko-KR');

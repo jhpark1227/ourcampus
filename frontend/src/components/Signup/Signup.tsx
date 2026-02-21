@@ -10,7 +10,7 @@ import viewIcon from 'assets/SignupImage/view.png';
 function Signup() {
   const [step, setStep] = useState(1);
   const [universityId, setUniversityId] = useState<number>(0);
-  const [universityName, setUniversityName] = useState<string>('');
+  const [, setUniversityName] = useState<string>('');
   const [searchText, setSearchText] = useState<string>('');
   const [email, setEmail] = useState<string>('');
   const [verificationCode, setVerificationCode] = useState<string>('');

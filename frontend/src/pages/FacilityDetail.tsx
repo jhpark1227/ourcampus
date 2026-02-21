@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, useLocation, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
@@ -70,7 +70,7 @@ interface ArrowProps {
 function FacilityDetail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const location = useLocation();
+
   const [facilityData, setFacilityData] = useState<FacilityDetailType | null>(null);
   const [reviews, setReviews] = useState<FacilityReview[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
