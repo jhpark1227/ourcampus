@@ -1,25 +1,136 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import React, { useEffect } from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Login from "components/Login";
+import Signup from "components/Signup";
+import SignupComplete from "components/SignupComplete";
+import SearchMain from "pages/SearchMain";
+import SearchEmailResult from "pages/SearchEmailResult";
+import ResetPassword from "pages/ResetPassword";
+import ResetPasswordComplete from "pages/ResetPasswordComplete";
+import MainPage from "pages/MainPage";
+import Reservation from "pages/Reservation";
+import Map from "pages/Map";
+import MyPage from "pages/MyPage";
+import Search from "pages/Search";
+import SearchResult from "pages/SearchResult";
+import Notice from "pages/Notice";
+import NoticeView from "pages/NoticeView";
+import FAQ from "pages/FAQ";
+import InquiryList from "pages/InquiryList";
+import InquiryCreate from "pages/InquiryCreate";
+import CategoryBuilding from "pages/CategoryBuilding";
+import FacilityDetail from "pages/FacilityDetail";
+import BuildingDetail from "pages/BuildingDetail";
+import Reserve from "pages/Reserve";
+import Status from "pages/Status";
+import Review from "pages/Review";
+import Return from "pages/Return";
+import Extension from "pages/Extension";
+import Alarm from "pages/Alarm";
+import ReservationHistory from "pages/ReservationHistory";
+import ReservationDetail from "pages/ReservationDetail";
+import ReviewManagement from "pages/ReviewManagement";
+import ReviewCreate from "pages/ReviewCreate";
+import ReviewEdit from "pages/ReviewEdit";
+import Study from "pages/Study";
+import AccountManagement from "pages/AccountManagement";
+import Profile from "pages/Profile";
+import ChangePassword from "pages/ChangePassword";
+import ChangePasswordComplete from "pages/ChangePasswordComplete";
+import WithdrawAccount from "pages/WithdrawAccount";
+import WithdrawComplete from "pages/WithdrawComplete";
+import PlaceStates from "pages/PlaceStates";
+import LiveTalkList from "pages/LiveTalkList";
+import "./App.css";
 
 function App() {
+  function setScreenSize() {
+    let vh = window.innerHeight * 0.01;
+    document.documentElement.style.setProperty("--vh", `${vh}px`);
+  }
+
+  useEffect(() => {
+    setScreenSize();
+    window.addEventListener('resize', setScreenSize);
+    return () => window.removeEventListener('resize', setScreenSize);
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <div className="App">
+        <Routes>
+          {/* 로그인 */}
+          <Route path="/login" element={<Login />} />
+          <Route path="/searchmain" element={<SearchMain />} />
+          <Route path="/search-email-result" element={<SearchEmailResult />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
+          <Route path="/reset-password-complete" element={<ResetPasswordComplete />} />
+
+          {/* 회원가입 */}
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/signup-complete" element={<SignupComplete />} />
+
+          {/* 메인 페이지 */}
+          <Route path="/" element={<MainPage />} />
+
+          {/* 네비게이션이 있는 페이지들 */}
+          <Route path="/reservation" element={<Reservation />} />
+          <Route path="/map" element={<Map />} />
+          <Route path="/mypage" element={<MyPage />} />
+
+          {/* 기타 페이지들 */}
+          <Route path="/search" element={<Search />} />
+          <Route path="/search-results" element={<SearchResult />} />
+          <Route path="/notice" element={<Notice />} />
+          <Route path="/notice/:id" element={<NoticeView />} />
+          <Route path="/faq" element={<FAQ />} />
+          <Route path="/inquiry" element={<InquiryList />} />
+          <Route path="/inquiry/create" element={<InquiryCreate />} />
+          <Route path="/map/category" element={<CategoryBuilding />} />
+          <Route path="/account-management" element={<AccountManagement />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/change-password" element={<ChangePassword />} />
+          <Route path="/change-password-complete" element={<ChangePasswordComplete />} />
+          <Route path="/withdraw-account" element={<WithdrawAccount />} />
+          <Route path="/withdraw-complete" element={<WithdrawComplete />} />
+
+          {/* 시설 및 건물 상세 */}
+          <Route path="/facilities/:id" element={<FacilityDetail />} />
+          <Route path="/facilities/:id/reserve" element={<Reserve />} />
+          <Route path="/facilities/:id/review" element={<Review />} />
+          <Route path="/facilities/:id/live-talk" element={<LiveTalkList />} />
+          <Route path="/buildings/:id" element={<BuildingDetail />} />
+          <Route path="/buildings/:id/reserve1" element={<Reserve />} />
+
+          {/* 예약 관련 */}
+          <Route path="/facilities/:id/status" element={<Status />} />
+          <Route path="/return/:reservationId" element={<Return />} />
+          <Route path="/extension/:reservationId" element={<Extension />} />
+
+          {/* 예약 내역 */}
+          <Route path="/reservations" element={<ReservationHistory />} />
+          <Route path="/reservations/:id" element={<ReservationDetail />} />
+
+          {/* 알림 */}
+          <Route path="/alarm" element={<Alarm />} />
+
+          {/* 리뷰 관리 */}
+          <Route path="/reviews" element={<ReviewManagement />} />
+          <Route path="/reviews/create/:reservationId" element={<ReviewCreate />} />
+          <Route path="/reviews/edit/:reviewId" element={<ReviewEdit />} />
+
+          {/* 카테고리 페이지 */}
+          <Route path="/study" element={<Study />} />
+          <Route path="/semina" element={<Study />} />
+          <Route path="/sportfacilities" element={<Study />} />
+          <Route path="/culturespace" element={<Study />} />
+          <Route path="/printerpc" element={<Study />} />
+
+          {/* 열람실 현황 */}
+          <Route path="/popularfacility/placestates" element={<PlaceStates />} />
+        </Routes>
+      </div>
+    </BrowserRouter>
   );
 }
 
