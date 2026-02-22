@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
+import PrivateRoute from "components/PrivateRoute/PrivateRoute";
 import Login from "components/Login";
 import Signup from "components/Signup";
 import SignupComplete from "components/SignupComplete";
@@ -59,75 +60,79 @@ function App() {
     <BrowserRouter>
       <div className="App">
         <Routes>
-          {/* 로그인 */}
+          {/* 공개 라우트 */}
           <Route path="/login" element={<Login />} />
           <Route path="/searchmain" element={<SearchMain />} />
           <Route path="/search-email-result" element={<SearchEmailResult />} />
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/reset-password-complete" element={<ResetPasswordComplete />} />
-
-          {/* 회원가입 */}
           <Route path="/signup" element={<Signup />} />
           <Route path="/signup-complete" element={<SignupComplete />} />
 
-          {/* 메인 페이지 */}
-          <Route path="/" element={<MainPage />} />
+          {/* 루트 → /main 리다이렉트 */}
+          <Route path="/" element={<Navigate to="/home" replace />} />
 
-          {/* 네비게이션이 있는 페이지들 */}
-          <Route path="/reservation" element={<Reservation />} />
-          <Route path="/map" element={<Map />} />
-          <Route path="/mypage" element={<MyPage />} />
+          {/* 인증이 필요한 라우트 */}
+          <Route element={<PrivateRoute />}>
+            {/* 메인 페이지 */}
+            <Route path="/home" element={<MainPage />} />
 
-          {/* 기타 페이지들 */}
-          <Route path="/search" element={<Search />} />
-          <Route path="/search-results" element={<SearchResult />} />
-          <Route path="/notice" element={<Notice />} />
-          <Route path="/notice/:id" element={<NoticeView />} />
-          <Route path="/faq" element={<FAQ />} />
-          <Route path="/inquiry" element={<InquiryList />} />
-          <Route path="/inquiry/create" element={<InquiryCreate />} />
-          <Route path="/map/category" element={<CategoryBuilding />} />
-          <Route path="/account-management" element={<AccountManagement />} />
-          <Route path="/profile" element={<Profile />} />
-          <Route path="/change-password" element={<ChangePassword />} />
-          <Route path="/change-password-complete" element={<ChangePasswordComplete />} />
-          <Route path="/withdraw-account" element={<WithdrawAccount />} />
-          <Route path="/withdraw-complete" element={<WithdrawComplete />} />
+            {/* 네비게이션이 있는 페이지들 */}
+            <Route path="/reservation" element={<Reservation />} />
+            <Route path="/map" element={<Map />} />
+            <Route path="/mypage" element={<MyPage />} />
 
-          {/* 시설 및 건물 상세 */}
-          <Route path="/facilities/:id" element={<FacilityDetail />} />
-          <Route path="/facilities/:id/reserve" element={<Reserve />} />
-          <Route path="/facilities/:id/review" element={<Review />} />
-          <Route path="/facilities/:id/live-talk" element={<LiveTalkList />} />
-          <Route path="/buildings/:id" element={<BuildingDetail />} />
-          <Route path="/buildings/:id/reserve1" element={<Reserve />} />
+            {/* 기타 페이지들 */}
+            <Route path="/search" element={<Search />} />
+            <Route path="/search-results" element={<SearchResult />} />
+            <Route path="/notice" element={<Notice />} />
+            <Route path="/notice/:id" element={<NoticeView />} />
+            <Route path="/faq" element={<FAQ />} />
+            <Route path="/inquiry" element={<InquiryList />} />
+            <Route path="/inquiry/create" element={<InquiryCreate />} />
+            <Route path="/map/category" element={<CategoryBuilding />} />
+            <Route path="/account-management" element={<AccountManagement />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/change-password" element={<ChangePassword />} />
+            <Route path="/change-password-complete" element={<ChangePasswordComplete />} />
+            <Route path="/withdraw-account" element={<WithdrawAccount />} />
+            <Route path="/withdraw-complete" element={<WithdrawComplete />} />
 
-          {/* 예약 관련 */}
-          <Route path="/facilities/:id/status" element={<Status />} />
-          <Route path="/return/:reservationId" element={<Return />} />
-          <Route path="/extension/:reservationId" element={<Extension />} />
+            {/* 시설 및 건물 상세 */}
+            <Route path="/facilities/:id" element={<FacilityDetail />} />
+            <Route path="/facilities/:id/reserve" element={<Reserve />} />
+            <Route path="/facilities/:id/review" element={<Review />} />
+            <Route path="/facilities/:id/live-talk" element={<LiveTalkList />} />
+            <Route path="/buildings/:id" element={<BuildingDetail />} />
+            <Route path="/buildings/:id/reserve1" element={<Reserve />} />
 
-          {/* 예약 내역 */}
-          <Route path="/reservations" element={<ReservationHistory />} />
-          <Route path="/reservations/:id" element={<ReservationDetail />} />
+            {/* 예약 관련 */}
+            <Route path="/facilities/:id/status" element={<Status />} />
+            <Route path="/return/:reservationId" element={<Return />} />
+            <Route path="/extension/:reservationId" element={<Extension />} />
 
-          {/* 알림 */}
-          <Route path="/alarm" element={<Alarm />} />
+            {/* 예약 내역 */}
+            <Route path="/reservations" element={<ReservationHistory />} />
+            <Route path="/reservations/:id" element={<ReservationDetail />} />
 
-          {/* 리뷰 관리 */}
-          <Route path="/reviews" element={<ReviewManagement />} />
-          <Route path="/reviews/create/:reservationId" element={<ReviewCreate />} />
-          <Route path="/reviews/edit/:reviewId" element={<ReviewEdit />} />
+            {/* 알림 */}
+            <Route path="/alarm" element={<Alarm />} />
 
-          {/* 카테고리 페이지 */}
-          <Route path="/study" element={<Study />} />
-          <Route path="/semina" element={<Study />} />
-          <Route path="/sportfacilities" element={<Study />} />
-          <Route path="/culturespace" element={<Study />} />
-          <Route path="/printerpc" element={<Study />} />
+            {/* 리뷰 관리 */}
+            <Route path="/reviews" element={<ReviewManagement />} />
+            <Route path="/reviews/create/:reservationId" element={<ReviewCreate />} />
+            <Route path="/reviews/edit/:reviewId" element={<ReviewEdit />} />
 
-          {/* 열람실 현황 */}
-          <Route path="/popularfacility/placestates" element={<PlaceStates />} />
+            {/* 카테고리 페이지 */}
+            <Route path="/study" element={<Study />} />
+            <Route path="/semina" element={<Study />} />
+            <Route path="/sportfacilities" element={<Study />} />
+            <Route path="/culturespace" element={<Study />} />
+            <Route path="/printerpc" element={<Study />} />
+
+            {/* 열람실 현황 */}
+            <Route path="/popularfacility/placestates" element={<PlaceStates />} />
+          </Route>
         </Routes>
       </div>
     </BrowserRouter>

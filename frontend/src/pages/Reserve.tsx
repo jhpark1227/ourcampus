@@ -574,7 +574,7 @@ function Reserve() {
       {showSuccessModal && reservationData && (
         <ModalOverlay onClick={() => {
           setShowSuccessModal(false);
-          navigate('/');
+          navigate('/home');
         }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px' }}>
             <div style={{ textAlign: 'center', color: 'white' }}>
@@ -587,7 +587,7 @@ function Reserve() {
             <ModalContent onClick={(e) => e.stopPropagation()}>
               <ModalCloseButton onClick={() => {
                 setShowSuccessModal(false);
-                navigate('/');
+                navigate('/home');
               }}>
                 ×
               </ModalCloseButton>

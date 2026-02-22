@@ -73,7 +73,7 @@ const ReturnModal: React.FC<ReturnModalProps> = ({
   };
 
   const handleClose = () => {
-    navigate('/');
+    navigate('/home');
     onClose();
   };
 

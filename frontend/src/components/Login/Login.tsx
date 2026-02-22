@@ -40,7 +40,7 @@ function Login() {
         console.error('Failed to fetch user info:', error);
       }
 
-      navigate('/');
+      navigate('/home');
     } catch (error: any) {
       console.error(error);
       if (error.response?.status === 401) {
