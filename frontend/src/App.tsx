@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import PrivateRoute from "components/PrivateRoute/PrivateRoute";
 import Login from "components/Login";
 import Signup from "components/Signup";
@@ -42,6 +42,7 @@ import WithdrawAccount from "pages/WithdrawAccount";
 import WithdrawComplete from "pages/WithdrawComplete";
 import PlaceStates from "pages/PlaceStates";
 import LiveTalkList from "pages/LiveTalkList";
+import Landing from "pages/Landing";
 import "./App.css";
 
 function App() {
@@ -69,8 +70,8 @@ function App() {
           <Route path="/signup" element={<Signup />} />
           <Route path="/signup-complete" element={<SignupComplete />} />
 
-          {/* 루트 → /main 리다이렉트 */}
-          <Route path="/" element={<Navigate to="/home" replace />} />
+          {/* 루트 → 랜딩 페이지 */}
+          <Route path="/" element={<Landing />} />
 
           {/* 인증이 필요한 라우트 */}
           <Route element={<PrivateRoute />}>
