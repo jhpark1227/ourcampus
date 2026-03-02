@@ -4,7 +4,9 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronLeft, faPaperPlane } from '@fortawesome/free-solid-svg-icons';
 import liveTalkIcon from 'assets/DetailImage/liveTalk.png';
 import defaultProfileImage from 'assets/MemberImage/defaultProfileImage.png';
-import { facilityService, LiveTalk, FacilityDetail } from 'services/facilityService';
+import { facilityService, LiveTalk } from 'services/facilityService';
+import { memberService } from 'services/memberService';
+import { Building } from 'types';
 import {
   Container,
   Header,
@@ -13,7 +15,6 @@ import {
   HeaderIcon,
   FacilityInfo,
   FacilityName,
-  FacilityLocation,
   TalkList,
   TalkItem,
   TalkHeader,
@@ -38,7 +39,7 @@ function LiveTalkList() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
 
-  const [facility, setFacility] = useState<FacilityDetail | null>(null);
+  const [building, setBuilding] = useState<Building | null>(null);
   const [talks, setTalks] = useState<LiveTalk[]>([]);
   const [page, setPage] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
@@ -66,18 +67,18 @@ function LiveTalkList() {
     return date.toLocaleDateString('ko-KR');
   };
 
-  // Fetch facility info
+  // Fetch building info
   useEffect(() => {
-    const fetchFacility = async () => {
+    const fetchBuilding = async () => {
       if (!id) return;
       try {
-        const data = await facilityService.getFacilityDetail(Number(id));
-        setFacility(data);
+        const data = await memberService.getBuilding(Number(id));
+        setBuilding(data);
       } catch (error) {
-        console.error('Error fetching facility:', error);
+        console.error('Error fetching building:', error);
       }
     };
-    fetchFacility();
+    fetchBuilding();
   }, [id]);
 
   // Fetch initial talks
@@ -190,10 +191,9 @@ function LiveTalkList() {
         </HeaderTitle>
       </Header>
 
-      {facility && (
+      {building && (
         <FacilityInfo>
-          <FacilityName>{facility.name}</FacilityName>
-          <FacilityLocation>{facility.building.name} | {facility.location}</FacilityLocation>
+          <FacilityName>{building.name}</FacilityName>
         </FacilityInfo>
       )}
 

@@ -1,5 +1,5 @@
 import apiClient from './api';
-import { BuildingFacility, OperationTime, Building } from '../types';
+import { BuildingFacility, OperationTime, Building, Theme } from '../types';
 
 export type { BuildingFacility };
 
@@ -21,6 +21,8 @@ export interface FacilityDetail {
   building: Building;
   reservable: boolean;
   averageStarRating: number;
+  category: string;
+  themes: Theme[];
 }
 
 export interface BuildingFacilityDetail {
@@ -278,14 +280,14 @@ export const facilityService = {
     return response.data;
   },
 
-  getLiveTalk: async (facilityId: number, page: number = 0, size: number = 10): Promise<LiveTalkResponse> => {
-    const response = await apiClient.get<LiveTalkResponse>(`/facilities/${facilityId}/live-talk`, {
+  getLiveTalk: async (buildingId: number, page: number = 0, size: number = 10): Promise<LiveTalkResponse> => {
+    const response = await apiClient.get<LiveTalkResponse>(`/buildings/${buildingId}/live-talk`, {
       params: { page, size },
     });
     return response.data;
   },
 
-  createLiveTalk: async (facilityId: number, message: string): Promise<void> => {
-    await apiClient.post(`/facilities/${facilityId}/live-talk`, { message });
+  createLiveTalk: async (buildingId: number, message: string): Promise<void> => {
+    await apiClient.post(`/buildings/${buildingId}/live-talk`, { message });
   },
 };

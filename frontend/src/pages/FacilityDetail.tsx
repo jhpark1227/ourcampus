@@ -8,10 +8,9 @@ import { faChevronLeft } from '@fortawesome/free-solid-svg-icons';
 import NextArrow_img from 'assets/DetailImage/NextArrow.png';
 import PrevArrow_img from 'assets/DetailImage/PrevArrow.png';
 import default_img from 'assets/DetailImage/defaultImg.png';
-import liveTalkIcon from 'assets/DetailImage/liveTalk.png';
 import defaultProfileImage from 'assets/MemberImage/defaultProfileImage.png';
 import Map from 'components/Map/Map';
-import { facilityService, FacilityDetail as FacilityDetailType, FacilityReview, LiveTalk } from 'services/facilityService';
+import { facilityService, FacilityDetail as FacilityDetailType, FacilityReview } from 'services/facilityService';
 import {
   Body,
   BackButton,
@@ -43,19 +42,7 @@ import {
   Button1,
   Button2,
   ArrowContainer,
-  LiveTalkSection,
-  LiveTalkHeader,
-  LiveTalkTitle,
-  ViewAllButton,
-  LiveTalkList,
-  LiveTalkItem,
-  LiveTalkItemHeader,
-  LiveTalkProfileImage,
-  LiveTalkUserInfo,
-  LiveTalkUsername,
-  LiveTalkTime,
-  LiveTalkContent,
-  LiveTalkEmpty
+
 } from './FacilityDetail.styles';
 
 interface DetailDataItemProps {
@@ -78,9 +65,6 @@ function FacilityDetail() {
   const [totalReviews, setTotalReviews] = useState<number>(0);
   const [averageRating, setAverageRating] = useState<number>(0);
   const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState<boolean>(false);
-  const [liveTalks, setLiveTalks] = useState<LiveTalk[]>([]);
-  const [liveTalksLoading, setLiveTalksLoading] = useState<boolean>(true);
-
   // Fetch facility data
   useEffect(() => {
     const fetchFacilityData = async () => {
@@ -125,28 +109,6 @@ function FacilityDetail() {
     };
 
     fetchReviews();
-  }, [id]);
-
-  // Fetch live talks
-  useEffect(() => {
-    const fetchLiveTalks = async () => {
-      if (!id) {
-        setLiveTalksLoading(false);
-        return;
-      }
-
-      try {
-        setLiveTalksLoading(true);
-        const response = await facilityService.getLiveTalk(Number(id), 0, 3);
-        setLiveTalks(response.content);
-      } catch (error) {
-        console.error('Error fetching live talks:', error);
-      } finally {
-        setLiveTalksLoading(false);
-      }
-    };
-
-    fetchLiveTalks();
   }, [id]);
 
   const settings1 = {
@@ -214,21 +176,6 @@ function FacilityDetail() {
 
   const onClickReviewButton = () => {
     navigate(`/facilities/${id}/review`);
-  };
-
-  const formatTimeAgo = (dateString: string): string => {
-    const date = new Date(dateString);
-    const now = new Date();
-    const diffMs = now.getTime() - date.getTime();
-    const diffMinutes = Math.floor(diffMs / (1000 * 60));
-    const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
-    const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-
-    if (diffMinutes < 1) return '방금 전';
-    if (diffMinutes < 60) return `${diffMinutes}분 전`;
-    if (diffHours < 24) return `${diffHours}시간 전`;
-    if (diffDays < 7) return `${diffDays}일 전`;
-    return date.toLocaleDateString('ko-KR');
   };
 
   const handleGoBack = () => {
@@ -446,41 +393,6 @@ function FacilityDetail() {
           <DetailDataItem key={index} title={item.title} content={item.content} />
         ))}
       </LocationData>
-
-      <LiveTalkSection hasReservationButtons={facilityData?.reservable}>
-        <LiveTalkHeader>
-          <LiveTalkTitle>실시간 톡 <img src={liveTalkIcon} alt="live talk" style={{ width: '20px', height: '20px', verticalAlign: 'middle' }} /></LiveTalkTitle>
-          <ViewAllButton onClick={() => navigate(`/facilities/${id}/live-talk`)}>전체보기 &gt;</ViewAllButton>
-        </LiveTalkHeader>
-        {liveTalksLoading ? (
-          <LiveTalkEmpty>로딩 중...</LiveTalkEmpty>
-        ) : liveTalks.length === 0 ? (
-          <LiveTalkList>
-            <LiveTalkItem style={{ minHeight: '80px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <LiveTalkContent style={{ textAlign: 'center' }}>건의 사항이나 현재 상황, 시설 이용 팁을  공유해주세요!</LiveTalkContent>
-            </LiveTalkItem>
-          </LiveTalkList>
-        ) : (
-          <LiveTalkList>
-            {liveTalks.map((talk) => (
-              <LiveTalkItem key={talk.id}>
-                <LiveTalkItemHeader>
-                  <LiveTalkProfileImage
-                    src={talk.member.profileImage || defaultProfileImage}
-                    alt={talk.member.name}
-                    referrerPolicy="no-referrer"
-                  />
-                  <LiveTalkUserInfo>
-                    <LiveTalkUsername>{talk.member.name}</LiveTalkUsername>
-                    <LiveTalkTime>{formatTimeAgo(talk.createdAt)}</LiveTalkTime>
-                  </LiveTalkUserInfo>
-                </LiveTalkItemHeader>
-                <LiveTalkContent>{talk.message}</LiveTalkContent>
-              </LiveTalkItem>
-            ))}
-          </LiveTalkList>
-        )}
-      </LiveTalkSection>
 
       {facilityData?.reservable && (
         <ButtonContainer>
