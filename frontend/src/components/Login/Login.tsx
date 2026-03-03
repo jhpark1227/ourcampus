@@ -113,6 +113,7 @@ function Login() {
       </S.ContentWrap>
 
       <S.BottomButton onClick={handleLogin}>로그인</S.BottomButton>
+      <S.GuestButton onClick={() => navigate('/guest-select')}>게스트로 둘러보기</S.GuestButton>
 
       <S.Bottom>
         <S.StyledLink to='/signup'>회원가입</S.StyledLink>

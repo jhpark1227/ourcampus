@@ -1,35 +1,37 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import * as S from "./AdminDepartments.styled";
 import { universityService, Department } from "services/universityService";
-
-interface ModalState {
-  open: boolean;
-}
+import { adminDepartmentService } from "services/adminDepartmentService";
 
 const AdminDepartments: React.FC = () => {
   const [departments, setDepartments] = useState<Department[]>([]);
   const [query, setQuery] = useState("");
   const [isLoading, setIsLoading] = useState(true);
 
-  const [modal, setModal] = useState<ModalState>({ open: false });
+  const [editingDept, setEditingDept] = useState<Department | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
   const [inputError, setInputError] = useState("");
+  const [isSaving, setIsSaving] = useState(false);
+  const [deletingId, setDeletingId] = useState<number | null>(null);
 
   /* ── 데이터 로드 ── */
-  useEffect(() => {
-    const load = async () => {
-      try {
-        const universityId = Number(localStorage.getItem('adminUniversityId'));
-        const list = await universityService.getDepartments(universityId);
-        setDepartments(list);
-      } catch {
-        // 에러 시 빈 목록 유지
-      } finally {
-        setIsLoading(false);
-      }
-    };
-    load();
+  const fetchDepartments = useCallback(async () => {
+    setIsLoading(true);
+    try {
+      const universityId = Number(localStorage.getItem('adminUniversityId'));
+      const list = await universityService.getDepartments(universityId);
+      setDepartments(list);
+    } catch {
+      // 에러 시 빈 목록 유지
+    } finally {
+      setIsLoading(false);
+    }
   }, []);
+
+  useEffect(() => {
+    fetchDepartments();
+  }, [fetchDepartments]);
 
   /* ── 검색 필터 ── */
   const filtered = departments.filter((d) =>
@@ -38,26 +40,56 @@ const AdminDepartments: React.FC = () => {
 
   /* ── 모달 열기 ── */
   const openAdd = () => {
+    setEditingDept(null);
     setInputValue("");
     setInputError("");
-    setModal({ open: true });
+    setIsModalOpen(true);
   };
 
-  const closeModal = () => setModal({ open: false });
+  const openEdit = (dept: Department) => {
+    setEditingDept(dept);
+    setInputValue(dept.name);
+    setInputError("");
+    setIsModalOpen(true);
+  };
 
-  /* ── 저장 (로컬 상태만 반영, API 미연동) ── */
-  const handleSave = () => {
+  const closeModal = () => setIsModalOpen(false);
+
+  /* ── 저장 ── */
+  const handleSave = async () => {
     if (!inputValue.trim()) {
       setInputError("학과명을 입력해주세요.");
       return;
     }
+    setIsSaving(true);
+    try {
+      if (editingDept) {
+        await adminDepartmentService.updateDepartment(editingDept.id, { name: inputValue.trim() });
+      } else {
+        const universityId = Number(localStorage.getItem('adminUniversityId'));
+        await adminDepartmentService.createDepartment(universityId, { name: inputValue.trim() });
+      }
+      closeModal();
+      fetchDepartments();
+    } catch {
+      setInputError("저장에 실패했습니다. 다시 시도해주세요.");
+    } finally {
+      setIsSaving(false);
+    }
+  };
 
-    const newDept: Department = {
-      id: Date.now(), // 임시 ID
-      name: inputValue.trim(),
-    };
-    setDepartments((prev) => [...prev, newDept]);
-    closeModal();
+  /* ── 삭제 ── */
+  const handleDelete = async (e: React.MouseEvent, departmentId: number) => {
+    e.stopPropagation();
+    if (!window.confirm("학과를 삭제하시겠습니까?")) return;
+    setDeletingId(departmentId);
+    try {
+      await adminDepartmentService.deleteDepartment(departmentId);
+      fetchDepartments();
+    } catch {
+    } finally {
+      setDeletingId(null);
+    }
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -70,6 +102,7 @@ const AdminDepartments: React.FC = () => {
     <>
       <S.PageHeader>
         <S.PageTitle>전체 학과 목록</S.PageTitle>
+        <S.AddButton onClick={openAdd}>+ 학과 추가</S.AddButton>
       </S.PageHeader>
 
       <S.Toolbar>
@@ -92,6 +125,7 @@ const AdminDepartments: React.FC = () => {
             <tr>
               <S.Th width="60px">#</S.Th>
               <S.Th>학과명</S.Th>
+              <S.Th width="140px"></S.Th>
             </tr>
           </S.Thead>
           <S.Tbody>
@@ -108,6 +142,19 @@ const AdminDepartments: React.FC = () => {
                     <S.IndexCell>{index + 1}</S.IndexCell>
                   </S.Td>
                   <S.Td>{dept.name}</S.Td>
+                  <S.Td>
+                    <S.ActionButtons>
+                      <S.EditButton onClick={(e) => { e.stopPropagation(); openEdit(dept); }}>
+                        수정
+                      </S.EditButton>
+                      <S.DeleteButton
+                        disabled={deletingId === dept.id}
+                        onClick={(e) => handleDelete(e, dept.id)}
+                      >
+                        {deletingId === dept.id ? "삭제 중..." : "삭제"}
+                      </S.DeleteButton>
+                    </S.ActionButtons>
+                  </S.Td>
                 </S.Tr>
               ))
             )}
@@ -116,10 +163,10 @@ const AdminDepartments: React.FC = () => {
       </S.Card>
 
       {/* ── 추가 / 수정 모달 ── */}
-      {modal.open && (
+      {isModalOpen && (
         <S.Overlay onClick={closeModal}>
           <S.Modal onClick={(e) => e.stopPropagation()}>
-            <S.ModalTitle>학과 추가</S.ModalTitle>
+            <S.ModalTitle>{editingDept ? "학과 수정" : "학과 추가"}</S.ModalTitle>
 
             <S.ModalLabel htmlFor="deptName">학과명</S.ModalLabel>
             <S.ModalInput
@@ -137,8 +184,10 @@ const AdminDepartments: React.FC = () => {
             {inputError && <S.ModalError>{inputError}</S.ModalError>}
 
             <S.ModalActions>
-              <S.CancelButton onClick={closeModal}>취소</S.CancelButton>
-              <S.SaveButton onClick={handleSave}>추가</S.SaveButton>
+              <S.CancelButton onClick={closeModal} disabled={isSaving}>취소</S.CancelButton>
+              <S.SaveButton onClick={handleSave} disabled={isSaving}>
+                {isSaving ? "저장 중..." : editingDept ? "저장" : "추가"}
+              </S.SaveButton>
             </S.ModalActions>
           </S.Modal>
         </S.Overlay>

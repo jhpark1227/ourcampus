@@ -145,6 +145,11 @@ export const IndexCell = styled.span`
   font-weight: 500;
 `;
 
+export const ActionButtons = styled.div`
+  display: flex;
+  gap: 6px;
+`;
+
 export const EditButton = styled.button`
   height: 32px;
   padding: 0 14px;
@@ -155,11 +160,29 @@ export const EditButton = styled.button`
   border: 1px solid #c6f0dc;
   border-radius: 8px;
   cursor: pointer;
+  white-space: nowrap;
   transition: background-color 0.15s;
 
   &:hover {
     background-color: #dcfaed;
   }
+`;
+
+export const DeleteButton = styled.button`
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid #f0d0d0;
+  border-radius: 7px;
+  background-color: #fff5f5;
+  color: #fc324a;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s;
+
+  &:hover { background-color: #fde8e8; }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
 `;
 
 export const EmptyRow = styled.tr``;

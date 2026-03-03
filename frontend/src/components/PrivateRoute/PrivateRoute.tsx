@@ -3,7 +3,8 @@ import { Navigate, Outlet } from 'react-router-dom';
 import { authService } from 'services/authService';
 
 const PrivateRoute: React.FC = () => {
-  if (!authService.isAuthenticated()) {
+  const isGuest = localStorage.getItem("guestMode") === "true";
+  if (!isGuest && !authService.isAuthenticated()) {
     return <Navigate to="/login" replace />;
   }
   return <Outlet />;

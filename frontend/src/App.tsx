@@ -43,6 +43,7 @@ import WithdrawComplete from "pages/WithdrawComplete";
 import PlaceStates from "pages/PlaceStates";
 import LiveTalkList from "pages/LiveTalkList";
 import Landing from "pages/Landing";
+import GuestUniversitySelect from "pages/GuestUniversitySelect";
 import AdminLogin from "pages/admin/AdminLogin";
 import AdminSignupRequest from "pages/admin/AdminSignupRequest";
 import AdminLayout from "components/admin/AdminLayout";
@@ -83,6 +84,7 @@ function MobileApp() {
         <Route path="/reset-password-complete" element={<ResetPasswordComplete />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/signup-complete" element={<SignupComplete />} />
+        <Route path="/guest-select" element={<GuestUniversitySelect />} />
 
         {/* 루트 → 랜딩 페이지 */}
         <Route path="/" element={<Landing />} />

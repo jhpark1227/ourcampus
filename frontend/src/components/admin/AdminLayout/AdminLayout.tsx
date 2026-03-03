@@ -44,16 +44,15 @@ const NAV_ITEMS: NavSectionDef[] = [
           { label: "테마 관리", icon: "🎨", path: "/admin/themes" },
         ],
       },
-      { label: "예약 관리", icon: "📅", path: "/admin/reservations" },
-      { label: "회원 관리", icon: "👥", path: "/admin/members" },
       { label: "학과 관리", icon: "🎓", path: "/admin/departments" },
+      { label: "회원 관리", icon: "👥", path: "/admin/members" },
+      { label: "예약 관리", icon: "📅", path: "/admin/reservations" },
     ],
   },
   {
     section: "콘텐츠",
     items: [
       { label: "공지사항", icon: "📢", path: "/admin/notices" },
-      { label: "FAQ", icon: "❓", path: "/admin/faq" },
       { label: "문의 관리", icon: "💬", path: "/admin/inquiries" },
     ],
   },
@@ -75,7 +74,6 @@ const PAGE_TITLES: Record<string, string> = {
   "/admin/members": "회원 관리",
   "/admin/departments": "학과 관리",
   "/admin/notices": "공지사항 관리",
-  "/admin/faq": "FAQ 관리",
   "/admin/inquiries": "문의 관리",
   "/admin/signup-requests": "가입 요청 관리",
 };

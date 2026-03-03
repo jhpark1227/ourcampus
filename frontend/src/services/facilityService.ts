@@ -189,12 +189,16 @@ export const facilityService = {
   },
 
   getFacilitiesByCategory: async (type: 'building' | 'theme'): Promise<FacilityCategory[]> => {
-    const response = await apiClient.get<FacilityCategory[]>(`/facility/category/${type}`);
+    const universityId = localStorage.getItem('universityId');
+    const response = await apiClient.get<FacilityCategory[]>(`/universities/${universityId}/facilities`, {
+      params: { type },
+    });
     return response.data;
   },
 
   getFacilityCategoryBuilding: async (): Promise<any> => {
-    const response = await apiClient.get('/facility/category/building');
+    const universityId = localStorage.getItem('universityId');
+    const response = await apiClient.get(`/universities/${universityId}/facilities`);
     return response.data;
   },
 
@@ -274,7 +278,11 @@ export const facilityService = {
   },
 
   getLiveSeatInfo: async (page: number = 0, size: number = 5): Promise<LiveSeatInfoResponse> => {
-    const response = await apiClient.get<LiveSeatInfoResponse>('/facilities/usage-status', {
+    const universityId = localStorage.getItem('universityId');
+    if (!universityId) {
+      throw new Error('University ID not found in localStorage');
+    }
+    const response = await apiClient.get<LiveSeatInfoResponse>(`/universities/${universityId}/facilities/usage-status`, {
       params: { page, size },
     });
     return response.data;
