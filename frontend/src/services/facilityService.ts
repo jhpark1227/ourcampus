@@ -245,7 +245,8 @@ export const facilityService = {
   },
 
   searchFacilities: async (keyword: string): Promise<FacilityDetail[]> => {
-    const response = await apiClient.get<FacilityDetail[]>('/facilities/search', {
+    const universityId = localStorage.getItem('universityId');
+    const response = await apiClient.get<FacilityDetail[]>(`/universities/${universityId}/facilities/search`, {
       params: { keyword },
     });
     return response.data;

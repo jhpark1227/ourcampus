@@ -42,16 +42,17 @@ export const MenuList = styled.div`
   margin-top: 20px;
 `;
 
-export const MenuItem = styled.div`
+export const MenuItem = styled.div<{ disabled?: boolean }>`
   display: flex;
   align-items: center;
   padding: 20px 24px;
   border-bottom: 1px solid #F5F5F5;
-  cursor: pointer;
+  cursor: ${({ disabled }) => disabled ? 'not-allowed' : 'pointer'};
   transition: background-color 0.2s;
+  opacity: ${({ disabled }) => disabled ? 0.4 : 1};
 
   &:hover {
-    background-color: #FAFAFA;
+    background-color: ${({ disabled }) => disabled ? 'transparent' : '#FAFAFA'};
   }
 
   &:last-child {

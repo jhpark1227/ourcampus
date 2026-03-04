@@ -26,6 +26,8 @@ import {
   CalendarDates,
   DateCell,
   ConfirmButton,
+  ConfirmButtonWrapper,
+  GuestTooltip,
   TimeSection,
   SectionTitle,
   TimeTitleRow,
@@ -62,6 +64,8 @@ import {
 function Reserve() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const isGuest = localStorage.getItem("guestMode") === "true";
+  const [showTooltip, setShowTooltip] = useState<boolean>(false);
 
   const [facilityData, setFacilityData] = useState<FacilityDetail | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -564,12 +568,20 @@ function Reserve() {
         </>
       )}
 
-      <ConfirmButton
-        className={selectedDate && selectedTimes.length > 0 ? 'active' : ''}
-        onClick={handleConfirm}
+      <ConfirmButtonWrapper
+        onMouseEnter={() => isGuest && setShowTooltip(true)}
+        onMouseLeave={() => setShowTooltip(false)}
+        onClick={() => isGuest && setShowTooltip(true)}
       >
-        확인
-      </ConfirmButton>
+        <GuestTooltip visible={showTooltip}>로그인이 필요합니다</GuestTooltip>
+        <ConfirmButton
+          className={!isGuest && selectedDate && selectedTimes.length > 0 ? 'active' : ''}
+          onClick={isGuest ? undefined : handleConfirm}
+          isGuestMode={isGuest}
+        >
+          확인
+        </ConfirmButton>
+      </ConfirmButtonWrapper>
 
       {showSuccessModal && reservationData && (
         <ModalOverlay onClick={() => {

@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const FAQContainer = styled.div`
   margin-top: 5vh;
-  margin-bottom: 8vh;
+  margin-bottom: calc(8vh + 20px);
   margin-left: 5%;
   margin-right: 5%;
   line-height: 1.5em;

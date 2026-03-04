@@ -26,7 +26,18 @@ import {
   EmptyMessage
 } from "./SearchResult.styles";
 
+const GUEST_SEARCH_KEY = "guestRecentSearches";
+const MAX_GUEST_SEARCHES = 10;
+
+const saveGuestSearch = (keyword: string) => {
+  const saved = localStorage.getItem(GUEST_SEARCH_KEY);
+  const history: string[] = saved ? JSON.parse(saved) : [];
+  const updated = [keyword, ...history.filter(s => s !== keyword)].slice(0, MAX_GUEST_SEARCHES);
+  localStorage.setItem(GUEST_SEARCH_KEY, JSON.stringify(updated));
+};
+
 const SearchResult: React.FC = () => {
+  const isGuest = localStorage.getItem("guestMode") === "true";
   const [searchParams] = useSearchParams();
   const initialQuery = searchParams.get('q') || '';
   const [searchQuery, setSearchQuery] = useState<string>(initialQuery);
@@ -64,23 +75,26 @@ const SearchResult: React.FC = () => {
   }, [searchQuery]);
 
   useEffect(() => {
-    // Save to recent searches when component mounts with a query
     if (initialQuery.trim()) {
-      const saved = localStorage.getItem("recentSearches");
-      const recentSearches = saved ? JSON.parse(saved) : [];
-      const updated = [initialQuery, ...recentSearches.filter((s: string) => s !== initialQuery)].slice(0, 10);
-      localStorage.setItem("recentSearches", JSON.stringify(updated));
+      if (isGuest) {
+        saveGuestSearch(initialQuery);
+      } else {
+        facilityService.saveSearchLog(initialQuery).catch(console.error);
+      }
     }
   }, [initialQuery]);
 
   const handleSearch = async () => {
     if (searchQuery.trim()) {
-      try {
-        await facilityService.saveSearchLog(searchQuery);
-      } catch (error) {
-        console.error("Failed to save search log:", error);
+      if (isGuest) {
+        saveGuestSearch(searchQuery);
+      } else {
+        try {
+          await facilityService.saveSearchLog(searchQuery);
+        } catch (error) {
+          console.error("Failed to save search log:", error);
+        }
       }
-      // Update URL with new search query
       navigate(`/search-results?q=${encodeURIComponent(searchQuery)}`);
     }
   };
@@ -95,12 +109,15 @@ const SearchResult: React.FC = () => {
   };
 
   const handleFacilityClick = async (facilityId: number) => {
-    // Save search log before navigating
     if (searchQuery.trim()) {
-      try {
-        await facilityService.saveSearchLog(searchQuery);
-      } catch (error) {
-        console.error("Failed to save search log:", error);
+      if (isGuest) {
+        saveGuestSearch(searchQuery);
+      } else {
+        try {
+          await facilityService.saveSearchLog(searchQuery);
+        } catch (error) {
+          console.error("Failed to save search log:", error);
+        }
       }
     }
     navigate(`/facilities/${facilityId}`);
@@ -108,12 +125,15 @@ const SearchResult: React.FC = () => {
 
   const handleReserveClick = async (facilityId: number, event: React.MouseEvent) => {
     event.stopPropagation();
-    // Save search log before navigating
     if (searchQuery.trim()) {
-      try {
-        await facilityService.saveSearchLog(searchQuery);
-      } catch (error) {
-        console.error("Failed to save search log:", error);
+      if (isGuest) {
+        saveGuestSearch(searchQuery);
+      } else {
+        try {
+          await facilityService.saveSearchLog(searchQuery);
+        } catch (error) {
+          console.error("Failed to save search log:", error);
+        }
       }
     }
     navigate(`/facilities/${facilityId}/reserve`);

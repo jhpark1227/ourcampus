@@ -25,35 +25,38 @@ import {
   ItemText
 } from "./Search.styles";
 
+const GUEST_SEARCH_KEY = "guestRecentSearches";
+
 const Search: React.FC = () => {
+  const isGuest = localStorage.getItem("guestMode") === "true";
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const [popularSearches, setPopularSearches] = useState<string[]>([]);
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Load recent searches from API
-    const fetchSearchHistory = async () => {
-      try {
-        const history = await facilityService.getSearchHistory();
-        const keywords = history.map(item => item.keyword);
-        setRecentSearches(keywords);
-      } catch (error) {
-        console.error("Failed to fetch search history:", error);
-      }
-    };
+    if (isGuest) {
+      const saved = localStorage.getItem(GUEST_SEARCH_KEY);
+      setRecentSearches(saved ? JSON.parse(saved) : []);
+    } else {
+      const fetchSearchHistory = async () => {
+        try {
+          const history = await facilityService.getSearchHistory();
+          setRecentSearches(history.map(item => item.keyword));
+        } catch (error) {
+          console.error("Failed to fetch search history:", error);
+        }
+      };
+      fetchSearchHistory();
+    }
 
-    // Load popular searches from API
     const fetchPopularSearches = async () => {
       try {
         const popular = await facilityService.getPopularSearches();
-        const keywords = popular.map(item => item.keyword);
-        setPopularSearches(keywords);
+        setPopularSearches(popular.map(item => item.keyword));
       } catch (error) {
         console.error("Failed to fetch popular searches:", error);
       }
     };
-
-    fetchSearchHistory();
     fetchPopularSearches();
   }, []);
 
@@ -62,30 +65,40 @@ const Search: React.FC = () => {
   };
 
   const handleRecentSearchClick = async (query: string) => {
-    try {
-      await facilityService.saveSearchLog(query);
-    } catch (error) {
-      console.error("Failed to save search log:", error);
+    if (!isGuest) {
+      try {
+        await facilityService.saveSearchLog(query);
+      } catch (error) {
+        console.error("Failed to save search log:", error);
+      }
     }
     navigate(`/search-results?q=${encodeURIComponent(query)}`);
   };
 
   const handleDeleteRecentSearch = async (query: string) => {
-    try {
-      await facilityService.deleteSearchHistory(query);
-      // Remove from local state after successful deletion
-      const updated = recentSearches.filter((s) => s !== query);
+    if (isGuest) {
+      const saved = localStorage.getItem(GUEST_SEARCH_KEY);
+      const history: string[] = saved ? JSON.parse(saved) : [];
+      const updated = history.filter(s => s !== query);
+      localStorage.setItem(GUEST_SEARCH_KEY, JSON.stringify(updated));
       setRecentSearches(updated);
-    } catch (error) {
-      console.error("Failed to delete search history:", error);
+    } else {
+      try {
+        await facilityService.deleteSearchHistory(query);
+        setRecentSearches(prev => prev.filter(s => s !== query));
+      } catch (error) {
+        console.error("Failed to delete search history:", error);
+      }
     }
   };
 
   const handlePopularSearchClick = async (query: string) => {
-    try {
-      await facilityService.saveSearchLog(query);
-    } catch (error) {
-      console.error("Failed to save search log:", error);
+    if (!isGuest) {
+      try {
+        await facilityService.saveSearchLog(query);
+      } catch (error) {
+        console.error("Failed to save search log:", error);
+      }
     }
     navigate(`/search-results?q=${encodeURIComponent(query)}`);
   };

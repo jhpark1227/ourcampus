@@ -253,6 +253,9 @@ function FacilityDetail() {
             {facilityData?.building.name}
           </div>
           <Time>
+            {facilityData?.operationTime && facilityData.operationTime.length === 0 && (
+              <span style={{ color: '#999', fontSize: '14px' }}>이용 가능 시간 정보가 없습니다.</span>
+            )}
             {facilityData?.operationTime && facilityData.operationTime.length > 0 && (() => {
               const currentTime = getCurrentOperationTime();
 

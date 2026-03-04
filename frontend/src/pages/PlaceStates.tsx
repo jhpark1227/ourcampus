@@ -72,7 +72,7 @@ const PlaceStates: React.FC = () => {
         <S.InfoText>
           현재 페이지는 해당 시설의 간략정보만 제공합니다.
           <br />
-          열람실 배정은 클리커 앱을 이용하여 주십시오.
+          좌석 배정은 도서관 앱을 이용하여 주십시오.
         </S.InfoText>
       </S.InfoBox>
     </S.Container>
