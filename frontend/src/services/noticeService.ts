@@ -1,8 +1,14 @@
 import apiClient from './api';
 
+export interface NoticeType {
+  name: string;
+  displayName: string;
+}
+
 export interface NoticeItem {
   id: number;
   title: string;
+  type?: string;
   date: string;
   content?: string;
 }
@@ -51,18 +57,20 @@ export const noticeService = {
     universityId: number,
     page: number = 0,
     size: number = 5,
-    sort: string = 'createdAt,Desc'
+    sort: string = 'createdAt,Desc',
+    type?: string
   ): Promise<NoticeResponse> => {
     const response = await apiClient.get<NoticeResponse>(
       `/universities/${universityId}/notices`,
       {
-        params: {
-          page,
-          size,
-          sort,
-        },
+        params: { page, size, sort, ...(type ? { type } : {}) },
       }
     );
+    return response.data;
+  },
+
+  getNoticeTypes: async (): Promise<NoticeType[]> => {
+    const response = await apiClient.get<NoticeType[]>('/notices/types');
     return response.data;
   },
 

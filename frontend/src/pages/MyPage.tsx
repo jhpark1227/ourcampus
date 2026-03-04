@@ -22,6 +22,7 @@ import {
 } from "./MyPage.styles";
 
 const MyPage: React.FC = () => {
+  const isGuest = localStorage.getItem("guestMode") === "true";
   const [userInfo, setUserInfo] = useState<MemberInfo | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const navigate = useNavigate();
@@ -62,12 +63,12 @@ const MyPage: React.FC = () => {
   return (
     <>
       <Container>
-        <ProfileSection onClick={() => navigate("/profile")}>
+        <ProfileSection onClick={() => navigate(isGuest ? "/login" : "/profile")}>
           <ProfileImage>
             <img src={userInfo?.profileImage || defaultProfileImage} alt={userInfo?.name || "프로필"} />
           </ProfileImage>
           <ProfileInfo>
-            <ProfileName>{userInfo?.name || "사용자"}님</ProfileName>
+            <ProfileName>{isGuest ? "로그인이 필요해요" : `${userInfo?.name || "사용자"}님`}</ProfileName>
             <ProfileDetail>
               {userInfo?.university.name} {userInfo?.department}
             </ProfileDetail>

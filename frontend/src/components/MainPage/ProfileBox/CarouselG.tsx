@@ -9,6 +9,7 @@ import { memberService, MemberInfo } from 'services/memberService';
 import { reservationService, ReservationInUse } from 'services/reservationService';
 
 const CarouselG: React.FC = () => {
+  const isGuest = localStorage.getItem("guestMode") === "true";
   const [userInfo, setUserInfos] = useState<MemberInfo>({
     profileImage: null,
     name: "",
@@ -99,21 +100,27 @@ const CarouselG: React.FC = () => {
                 <img className="img1" alt="프로필이미지" src={userInfo.profileImage || defaultProfileImg} referrerPolicy="no-referrer" />
                 <div>
                   <B.Title>
-                    <B.Name>{userInfo.name}</B.Name>
-                    <B.Sub>님</B.Sub>
+                    {isGuest ? (
+                      <B.Name>로그인이 필요해요</B.Name>
+                    ) : (
+                      <>
+                        <B.Name>{userInfo.name}</B.Name>
+                        <B.Sub>님</B.Sub>
+                      </>
+                    )}
                   </B.Title>
                   <B.ClassInfo>
-                    {userInfo.university.name} {userInfo.department}
+                    {isGuest ? '회원가입하고 더 많은 기능을 이용해보세요' : `${userInfo.university.name} ${userInfo.department}`}
                   </B.ClassInfo>
                 </div>
               </B.img>
               <B.Reservation>
-                <Link to="/reservations" style={{ flex: 1, display: 'flex', textDecoration: 'none', height: '100%' }}>
-                  <B.Left>예약내역</B.Left>
+                <Link to={isGuest ? "/login" : "/reservations"} style={{ flex: 1, display: 'flex', textDecoration: 'none', height: '100%' }}>
+                  <B.Left>{isGuest ? '로그인' : '예약내역'}</B.Left>
                 </Link>
                 <B.VerticalBorder />
-                <Link to="/reservation" style={{ flex: 1, display: 'flex', textDecoration: 'none', height: '100%' }}>
-                  <B.Right>예약하기</B.Right>
+                <Link to={isGuest ? "/signup" : "/reservation"} style={{ flex: 1, display: 'flex', textDecoration: 'none', height: '100%' }}>
+                  <B.Right>{isGuest ? '회원가입' : '예약하기'}</B.Right>
                 </Link>
               </B.Reservation>
             </B.ProfileBox>

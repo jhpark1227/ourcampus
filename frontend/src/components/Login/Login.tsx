@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import 'utils/fontAwesome';
@@ -7,11 +7,33 @@ import logo from 'assets/logo.png';
 import { authService } from 'services/authService';
 import { memberService } from 'services/memberService';
 
+const ADMIN_TAP_COUNT = 5;
+const TAP_RESET_MS = 1500;
+
 function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const navigate = useNavigate();
+
+  const tapCountRef = useRef(0);
+  const tapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const handleLogoTap = () => {
+    tapCountRef.current += 1;
+
+    if (tapTimerRef.current) clearTimeout(tapTimerRef.current);
+
+    if (tapCountRef.current >= ADMIN_TAP_COUNT) {
+      tapCountRef.current = 0;
+      navigate('/admin/login');
+      return;
+    }
+
+    tapTimerRef.current = setTimeout(() => {
+      tapCountRef.current = 0;
+    }, TAP_RESET_MS);
+  };
 
   const handleLogin = async () => {
     setErrorMessage('');
@@ -40,7 +62,7 @@ function Login() {
         console.error('Failed to fetch user info:', error);
       }
 
-      navigate('/');
+      navigate('/home');
     } catch (error: any) {
       console.error(error);
       if (error.response?.status === 401) {
@@ -61,7 +83,7 @@ function Login() {
 
   return (
     <S.Page>
-      <S.LogoWrap>
+      <S.LogoWrap onClick={handleLogoTap} style={{ cursor: 'default' }}>
         <img alt='Logo' src={logo}/>
       </S.LogoWrap>
 
@@ -91,6 +113,7 @@ function Login() {
       </S.ContentWrap>
 
       <S.BottomButton onClick={handleLogin}>로그인</S.BottomButton>
+      <S.GuestButton onClick={() => navigate('/guest-select')}>로그인 없이 시작하기</S.GuestButton>
 
       <S.Bottom>
         <S.StyledLink to='/signup'>회원가입</S.StyledLink>

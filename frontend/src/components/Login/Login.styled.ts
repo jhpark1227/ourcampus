@@ -96,6 +96,27 @@ export const BottomButton = styled.button`
   }
 `;
 
+export const GuestButton = styled.button`
+  width: 100%;
+  max-width: 400px;
+  height: 50px;
+  border: 1.5px solid #e0e0e0;
+  font-weight: 600;
+  font-size: 15px;
+  background-color: transparent;
+  border-radius: 14px;
+  color: #888;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+
+  &:hover {
+    border-color: #1fbc70;
+    color: #1fbc70;
+    background-color: #f0fdf7;
+  }
+`;
+
 export const Bottom = styled.div`
   margin-top: 3vh;
   display: flex;

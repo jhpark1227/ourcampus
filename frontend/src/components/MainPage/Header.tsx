@@ -31,7 +31,7 @@ function Header() {
 
   return (
     <HeaderContainer>
-      <Link to="/" style={{ textDecoration: 'none' }}>
+      <Link to="/home" style={{ textDecoration: 'none' }}>
         <TitleGroup>
           <Logo src={logo} alt="지금 우리 학교는 로고" />
           <Title>지금 우리 학교는</Title>

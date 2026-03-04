@@ -1,5 +1,5 @@
 import apiClient from './api';
-import { BuildingFacility, OperationTime, Building } from '../types';
+import { BuildingFacility, OperationTime, Building, Theme } from '../types';
 
 export type { BuildingFacility };
 
@@ -21,6 +21,8 @@ export interface FacilityDetail {
   building: Building;
   reservable: boolean;
   averageStarRating: number;
+  category: string;
+  themes: Theme[];
 }
 
 export interface BuildingFacilityDetail {
@@ -187,12 +189,16 @@ export const facilityService = {
   },
 
   getFacilitiesByCategory: async (type: 'building' | 'theme'): Promise<FacilityCategory[]> => {
-    const response = await apiClient.get<FacilityCategory[]>(`/facility/category/${type}`);
+    const universityId = localStorage.getItem('universityId');
+    const response = await apiClient.get<FacilityCategory[]>(`/universities/${universityId}/facilities`, {
+      params: { type },
+    });
     return response.data;
   },
 
   getFacilityCategoryBuilding: async (): Promise<any> => {
-    const response = await apiClient.get('/facility/category/building');
+    const universityId = localStorage.getItem('universityId');
+    const response = await apiClient.get(`/universities/${universityId}/facilities`);
     return response.data;
   },
 
@@ -239,7 +245,8 @@ export const facilityService = {
   },
 
   searchFacilities: async (keyword: string): Promise<FacilityDetail[]> => {
-    const response = await apiClient.get<FacilityDetail[]>('/facilities/search', {
+    const universityId = localStorage.getItem('universityId');
+    const response = await apiClient.get<FacilityDetail[]>(`/universities/${universityId}/facilities/search`, {
       params: { keyword },
     });
     return response.data;
@@ -272,20 +279,24 @@ export const facilityService = {
   },
 
   getLiveSeatInfo: async (page: number = 0, size: number = 5): Promise<LiveSeatInfoResponse> => {
-    const response = await apiClient.get<LiveSeatInfoResponse>('/facilities/usage-status', {
+    const universityId = localStorage.getItem('universityId');
+    if (!universityId) {
+      throw new Error('University ID not found in localStorage');
+    }
+    const response = await apiClient.get<LiveSeatInfoResponse>(`/universities/${universityId}/facilities/usage-status`, {
       params: { page, size },
     });
     return response.data;
   },
 
-  getLiveTalk: async (facilityId: number, page: number = 0, size: number = 10): Promise<LiveTalkResponse> => {
-    const response = await apiClient.get<LiveTalkResponse>(`/facilities/${facilityId}/live-talk`, {
+  getLiveTalk: async (buildingId: number, page: number = 0, size: number = 10): Promise<LiveTalkResponse> => {
+    const response = await apiClient.get<LiveTalkResponse>(`/buildings/${buildingId}/live-talk`, {
       params: { page, size },
     });
     return response.data;
   },
 
-  createLiveTalk: async (facilityId: number, message: string): Promise<void> => {
-    await apiClient.post(`/facilities/${facilityId}/live-talk`, { message });
+  createLiveTalk: async (buildingId: number, message: string): Promise<void> => {
+    await apiClient.post(`/buildings/${buildingId}/live-talk`, { message });
   },
 };

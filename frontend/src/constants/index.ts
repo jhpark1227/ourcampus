@@ -38,9 +38,9 @@ export const API_ENDPOINTS = {
 
 // Route Paths
 export const ROUTES = {
-  HOME: '/',
-  MAIN: '/main',
-  LOGIN: '/',
+  HOME: '/home',
+  MAIN: '/home',
+  LOGIN: '/login',
   FACILITY_DETAIL: '/facility/:id',
   FACILITY_RESERVE: '/facility/:id/reserve1',
   BUILDING_DETAIL: '/building/:id',

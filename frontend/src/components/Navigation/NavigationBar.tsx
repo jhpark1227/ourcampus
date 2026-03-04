@@ -8,7 +8,7 @@ const NavigationBar: React.FC = () => {
   const location = useLocation();
   const [activeNav, setActiveNav] = useState<string>(() => {
     const pathname = location.pathname.split('/')[1];
-    if (pathname === 'main' || pathname === '') return 'home';
+    if (pathname === 'home') return 'home';
     return pathname;
   });
 
@@ -18,7 +18,7 @@ const NavigationBar: React.FC = () => {
 
   useEffect(() => {
     const pathname = location.pathname.split('/')[1];
-    if (pathname === 'main' || pathname === '') {
+    if (pathname === 'home') {
       setActiveNav('home');
     } else if (pathname === 'account-management' || pathname === 'reservations' || pathname === 'reviews') {
       setActiveNav('mypage');
@@ -38,7 +38,7 @@ const NavigationBar: React.FC = () => {
   return (
     <Wrapper>
       <StyledNav>
-        <NavLink to="/" onClick={() => handleClick('home')}>
+        <NavLink to="/home" onClick={() => handleClick('home')}>
           <div>
             <FontAwesomeIcon
               icon="house"

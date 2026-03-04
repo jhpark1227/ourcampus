@@ -35,7 +35,7 @@ const categoryMap: Record<string, { apiName: string; displayName: string }> = {
   '/semina': { apiName: 'SEMINAR', displayName: '세미나' },
   '/sportfacilities': { apiName: 'SPORTS', displayName: '체육시설' },
   '/culturespace': { apiName: 'CULTURE', displayName: '문화공간' },
-  '/printerpc': { apiName: 'PRINTER_PC', displayName: '프린터/PC' },
+  '/printerpc': { apiName: 'PRINT_PC', displayName: '프린터/PC' },
 };
 
 function Study() {
@@ -50,7 +50,8 @@ function Study() {
     const fetchFacilities = async () => {
       try {
         setIsLoading(true);
-        const response = await apiClient.get<Facility[]>('/facilities', {
+        const universityId = localStorage.getItem('universityId');
+        const response = await apiClient.get<Facility[]>(`/universities/${universityId}/facilities`, {
           params: { category: currentCategory.apiName },
         });
         setFacilities(response.data);

@@ -214,3 +214,100 @@ export const EmptyFacilities = styled.div`
   color: #999;
   font-size: 14px;
 `;
+
+export const LiveTalkSection = styled.div`
+  margin-top: 30px;
+  padding: 0 20px;
+  margin-bottom: 20px;
+`;
+
+export const LiveTalkHeader = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+`;
+
+export const LiveTalkTitle = styled.div`
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+`;
+
+export const ViewAllButton = styled.button`
+  border: none;
+  background: none;
+  color: #1FBC70;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+
+  &:hover {
+    text-decoration: underline;
+  }
+`;
+
+export const LiveTalkList = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+`;
+
+export const LiveTalkItem = styled.div`
+  padding: 12px 15px;
+  background: #F8F9FA;
+  border-radius: 12px;
+  cursor: pointer;
+
+  &:hover {
+    background: #F0F1F3;
+  }
+`;
+
+export const LiveTalkItemHeader = styled.div`
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+`;
+
+export const LiveTalkProfileImage = styled.img`
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  object-fit: cover;
+  margin-right: 8px;
+`;
+
+export const LiveTalkUserInfo = styled.div`
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+`;
+
+export const LiveTalkUsername = styled.span`
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+`;
+
+export const LiveTalkTime = styled.span`
+  font-size: 11px;
+  color: #999;
+`;
+
+export const LiveTalkContent = styled.div`
+  font-size: 14px;
+  color: #555;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  text-align: left;
+`;
+
+export const LiveTalkEmpty = styled.div`
+  padding: 40px 20px;
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+`;

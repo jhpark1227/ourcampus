@@ -17,6 +17,7 @@ import {
 
 const AccountManagement: React.FC = () => {
   const navigate = useNavigate();
+  const isGuest = localStorage.getItem("guestMode") === "true";
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState<boolean>(false);
 
   const handleGoBack = () => {
@@ -54,14 +55,14 @@ const AccountManagement: React.FC = () => {
       </Header>
 
       <MenuList>
-        <MenuItem onClick={handleChangePassword}>
+        <MenuItem onClick={isGuest ? undefined : handleChangePassword} disabled={isGuest}>
           <MenuIcon>
             <FontAwesomeIcon icon={faLock} />
           </MenuIcon>
           <MenuText>비밀번호 변경</MenuText>
         </MenuItem>
 
-        <MenuItem onClick={handleDeleteAccount}>
+        <MenuItem onClick={isGuest ? undefined : handleDeleteAccount} disabled={isGuest}>
           <MenuIcon>
             <FontAwesomeIcon icon={faUser} />
           </MenuIcon>

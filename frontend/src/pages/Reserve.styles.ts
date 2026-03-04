@@ -163,9 +163,41 @@ export const DateCell = styled.div<{ isEmpty?: boolean; isSelected?: boolean; is
   }
 `;
 
-export const ConfirmButton = styled.button`
+export const ConfirmButtonWrapper = styled.div`
+  position: relative;
   width: calc(100% - 40px);
-  margin: 0 20px;
+  margin: 20px 20px 0;
+`;
+
+export const GuestTooltip = styled.div<{ visible: boolean }>`
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(0, 0, 0, 0.75);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: ${({ visible }) => (visible ? 1 : 0)};
+  transition: opacity 0.2s;
+  z-index: 10;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: rgba(0, 0, 0, 0.75);
+  }
+`;
+
+export const ConfirmButton = styled.button<{ isGuestMode?: boolean }>`
+  width: 100%;
   padding: 16px;
   background-color: #BBBBBB;
   border: none;
@@ -173,7 +205,7 @@ export const ConfirmButton = styled.button`
   font-size: 16px;
   font-weight: 600;
   color: #666;
-  cursor: pointer;
+  cursor: ${({ isGuestMode }) => isGuestMode ? 'not-allowed' : 'pointer'};
   transition: all 0.2s;
 
   &.active {

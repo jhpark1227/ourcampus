@@ -24,6 +24,7 @@ const Slide: React.FC = () => {
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const [dragStartX, setDragStartX] = useState<number>(0);
   const [, setIsLoading] = useState<boolean>(true);
+  const isGuest = localStorage.getItem("guestMode") === "true";
   const [userName, setUserName] = useState<string>('');
   const navigate = useNavigate();
 
@@ -136,7 +137,7 @@ const Slide: React.FC = () => {
   return (
     <div className="MainBody">
       <A.Text>
-        <A.GreenText>{userName}</A.GreenText>님, 오늘은<br />
+        <A.GreenText>{isGuest ? '방문자' : userName}</A.GreenText>님, 오늘은<br />
         이런 시설 어때요?
       </A.Text>
       <A.Tag>

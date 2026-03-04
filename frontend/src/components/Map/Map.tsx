@@ -27,6 +27,9 @@ const KakaoMap: React.FC<MapProps> = ({ latitude, longitude }) => {
         };
         const map = new window.kakao.maps.Map(container, options);
 
+        map.setDraggable(false);
+        map.setZoomable(false);
+
         const marker = new window.kakao.maps.Marker({
           position: new window.kakao.maps.LatLng(latitude, longitude),
           map: map,
