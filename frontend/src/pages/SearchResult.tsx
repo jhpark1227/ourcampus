@@ -28,6 +28,7 @@ import {
 
 const GUEST_SEARCH_KEY = "guestRecentSearches";
 const MAX_GUEST_SEARCHES = 10;
+const isGuest = localStorage.getItem("guestMode") === "true";
 
 const saveGuestSearch = (keyword: string) => {
   const saved = localStorage.getItem(GUEST_SEARCH_KEY);
@@ -37,7 +38,6 @@ const saveGuestSearch = (keyword: string) => {
 };
 
 const SearchResult: React.FC = () => {
-  const isGuest = localStorage.getItem("guestMode") === "true";
   const [searchParams] = useSearchParams();
   const initialQuery = searchParams.get('q') || '';
   const [searchQuery, setSearchQuery] = useState<string>(initialQuery);
