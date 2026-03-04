@@ -58,7 +58,7 @@ const Search: React.FC = () => {
       }
     };
     fetchPopularSearches();
-  }, []);
+  }, [isGuest]);
 
   const handleSearchInputClick = () => {
     navigate("/search-results");

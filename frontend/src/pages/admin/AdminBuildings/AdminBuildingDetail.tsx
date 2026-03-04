@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import * as S from "./AdminBuildingDetail.styled";
 import { adminBuildingService, BuildingCreateRequest, OperationTimeInput } from "services/adminBuildingService";
 import { facilityService, BuildingFacility } from "services/facilityService";
@@ -58,7 +58,7 @@ const AdminBuildingDetail: React.FC<Props> = ({ buildingId, onClose, onUpdated }
   const thumbInputRef = useRef<HTMLInputElement>(null);
   const imgInputRef = useRef<HTMLInputElement>(null);
 
-  const fetchData = () => {
+  const fetchData = useCallback(() => {
     setIsLoading(true);
     Promise.all([
       adminBuildingService.getBuilding(buildingId),
@@ -71,11 +71,11 @@ const AdminBuildingDetail: React.FC<Props> = ({ buildingId, onClose, onUpdated }
       })
       .catch(() => {})
       .finally(() => setIsLoading(false));
-  };
+  }, [buildingId]);
 
   useEffect(() => {
     fetchData();
-  }, [buildingId]);
+  }, [fetchData]);
 
   /* ── 수정 모드 진입 ── */
   const handleEditStart = () => {
