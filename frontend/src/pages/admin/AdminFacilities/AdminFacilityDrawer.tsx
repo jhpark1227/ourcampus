@@ -16,7 +16,7 @@ const CATEGORIES = [
   { value: "STUDY", label: "스터디" },
   { value: "SPORTS", label: "체육시설" },
   { value: "CULTURE", label: "문화공간" },
-  { value: "PRINTER_PC", label: "프린터/PC" },
+  { value: "PRINT_PC", label: "프린터/PC" },
 ];
 
 interface OpTime {
