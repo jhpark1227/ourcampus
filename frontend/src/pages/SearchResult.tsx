@@ -28,7 +28,6 @@ import {
 
 const GUEST_SEARCH_KEY = "guestRecentSearches";
 const MAX_GUEST_SEARCHES = 10;
-const isGuest = localStorage.getItem("guestMode") === "true";
 
 const saveGuestSearch = (keyword: string) => {
   const saved = localStorage.getItem(GUEST_SEARCH_KEY);
@@ -44,6 +43,7 @@ const SearchResult: React.FC = () => {
   const [searchResults, setSearchResults] = useState<FacilityDetail[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const navigate = useNavigate();
+  const isGuest = localStorage.getItem("guestMode") === "true";
 
   const formatOperationTime = (operationTime: any[]): string => {
     if (!operationTime || operationTime.length === 0) {

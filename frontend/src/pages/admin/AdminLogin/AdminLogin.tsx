@@ -27,6 +27,7 @@ const AdminLogin: React.FC = () => {
     try {
       const response = await adminAuthService.login({ loginId, password });
       localStorage.setItem('accessToken', response.accessToken);
+      localStorage.removeItem('guestMode');
       navigate("/admin");
     } catch (error: any) {
       if (error.response?.status === 401) {

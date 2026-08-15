@@ -87,6 +87,7 @@ export const authService = {
     // 토큰 삭제 및 리다이렉트
     localStorage.removeItem('accessToken');
     localStorage.removeItem('refreshToken');
+    localStorage.removeItem('guestMode');
     window.location.href = '/login';
   },
 
