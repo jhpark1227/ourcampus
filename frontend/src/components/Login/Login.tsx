@@ -53,6 +53,7 @@ function Login() {
 
       localStorage.setItem('accessToken', response.accessToken);
       localStorage.setItem('refreshToken', response.refreshToken);
+      localStorage.removeItem('guestMode');
 
       // Fetch user info and store universityId in localStorage
       try {
