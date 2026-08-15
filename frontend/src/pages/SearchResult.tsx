@@ -82,7 +82,7 @@ const SearchResult: React.FC = () => {
         facilityService.saveSearchLog(initialQuery).catch(console.error);
       }
     }
-  }, [initialQuery]);
+  }, [initialQuery, isGuest]);
 
   const handleSearch = async () => {
     if (searchQuery.trim()) {
