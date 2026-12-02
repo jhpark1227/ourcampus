@@ -4,10 +4,17 @@ on:
   push:
     branches:
       - develop
+    paths:
+      - 'backend/**'
+      - '.gitmodules'
+      - '.github/workflows/develop-deploy.yml'
 
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
     outputs:
       ecr-registry: ${{ steps.login-ecr.outputs.registry }}
     steps:
@@ -35,7 +42,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: test-results-${{ github.run_number }}
-          path: build/reports/tests/test/
+          path: backend/build/reports/tests/test/
           retention-days: 7
 
       - name: 애플리케이션 빌드
@@ -80,9 +87,9 @@ jobs:
           host: ${{ secrets.DEV_EC2_HOST }}
           username: ${{ secrets.DEV_EC2_USERNAME }}
           key: ${{ secrets.DEV_EC2_SSH_KEY }}
-          source: "ourcampus-server-submodule/docker/dev/was/docker-compose.yml"
+          source: "backend/ourcampus-server-submodule/docker/dev/was/docker-compose.yml"
           target: "/home/ubuntu/was"
-          strip_components: 4
+          strip_components: 5
 
       - name: EC2에서 컨테이너 배포
         uses: appleboy/ssh-action@v1.0.3
