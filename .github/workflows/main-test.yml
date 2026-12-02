@@ -4,13 +4,24 @@ on:
   pull_request:
     branches:
       - main
+    paths:
+      - 'backend/**'
+      - '.gitmodules'
+      - '.github/workflows/main-test.yml'
   push:
     branches:
       - main
+    paths:
+      - 'backend/**'
+      - '.gitmodules'
+      - '.github/workflows/main-test.yml'
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
 
     steps:
       - name: 코드 체크아웃
@@ -37,5 +48,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: test-results-${{ github.run_number }}
-          path: build/reports/tests/test/
+          path: backend/build/reports/tests/test/
           retention-days: 7
